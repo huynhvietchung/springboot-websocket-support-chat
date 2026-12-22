@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bảng điều khiển Nhân viên CSKH - WebSocket Support</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1.6.1/dist/sockjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@7.0.0/bundles/stomp.umd.min.js"></script>
+</head>
+<body>
+<header class="topbar">
+    <div class="topbar-brand">
+        <span class="logo-dot agent-dot"></span>
+        <div>
+            <h1>Agent Support Dashboard</h1>
+            <p class="subtitle">Quản lý hàng đợi &amp; trò chuyện thời gian thực</p>
+        </div>
+    </div>
+    <nav class="topbar-actions">
+        <div class="agent-name-box">
+            <label for="agent-name">Nhân viên:</label>
+            <input type="text" id="agent-name" value="Minh Anh (CSKH)" maxlength="40">
+        </div>
+        <span id="agent-ws-status" class="badge badge-offline">Chưa kết nối</span>
+        <a href="/" target="_blank" class="btn btn-outline">Trang Khách hàng ↗</a>
+    </nav>
+</header>
+
+<main class="agent-layout">
+    <!-- Queue Sidebar -->
+    <aside class="card queue-card">
+        <div class="queue-header">
+            <h3>Hàng đợi hỗ trợ</h3>
+            <span id="queue-count" class="badge badge-neutral">0</span>
+        </div>
+        <div id="session-queue" class="session-queue">
+            <div class="log-empty">Chưa có phiên hỗ trợ nào. Hãy mở trang Khách hàng để tạo yêu cầu mới.</div>
+        </div>
+    </aside>
+
+    <!-- Active Chat Area -->
+    <section class="card agent-chat-card">
+        <div id="agent-empty-state" class="agent-empty-state">
+            <h3>Chọn một phiên hỗ trợ từ hàng đợi</h3>
+            <p class="muted">Các yêu cầu mới từ khách hàng sẽ tự động xuất hiện ở danh sách bên trái theo thời gian thực qua <code>/topic/support.queue</code>.</p>
+        </div>
+
+        <div id="agent-chat-view" class="chat-view hidden">
+            <div class="chat-header">
+                <div>
+                    <h3 id="agent-chat-customer">Khách hàng</h3>
+                    <span class="meta-text">
+                        Chủ đề: <strong id="agent-chat-topic">---</strong> |
+                        Mã phiên: <code id="agent-chat-session-id">---</code>
+                    </span>
+                </div>
+                <div class="chat-header-right">
+                    <span id="agent-session-status" class="badge badge-waiting">WAITING</span>
+                    <button id="claim-session-btn" class="btn btn-primary btn-sm hidden" type="button">Tiếp nhận</button>
+                    <button id="agent-close-btn" class="btn btn-danger-outline btn-sm hidden" type="button">Đóng phiên</button>
+                </div>
+            </div>
+
+            <div id="agent-message-list" class="message-list"></div>
+            <div id="agent-typing-indicator" class="typing-indicator hidden">Khách hàng đang nhập...</div>
+
+            <form id="agent-message-form" class="message-input-bar">
+                <input type="text" id="agent-message-input" placeholder="Nhập phản hồi cho khách hàng..." autocomplete="off" disabled>
+                <button type="submit" id="agent-send-btn" class="btn btn-primary" disabled>Gửi</button>
+            </form>
+        </div>
+    </section>
+</main>
+
+<script src="/js/agent.js"></script>
+</body>
+</html>
