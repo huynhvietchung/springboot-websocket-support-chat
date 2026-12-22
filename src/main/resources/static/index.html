@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hỗ trợ Khách hàng Trực tuyến - WebSocket &amp; Spring Boot</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1.6.1/dist/sockjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@7.0.0/bundles/stomp.umd.min.js"></script>
+</head>
+<body>
+<header class="topbar">
+    <div class="topbar-brand">
+        <span class="logo-dot"></span>
+        <div>
+            <h1>Customer Support Chat</h1>
+            <p class="subtitle">Demo WebSocket (STOMP + SockJS) &amp; Spring Boot</p>
+        </div>
+    </div>
+    <nav class="topbar-actions">
+        <span id="ws-status" class="badge badge-offline">Chưa kết nối</span>
+        <a href="/agent.html" target="_blank" class="btn btn-outline">Mở trang Nhân viên CSKH ↗</a>
+    </nav>
+</header>
+
+<main class="customer-layout">
+    <!-- Chat Section -->
+    <section class="card chat-card">
+        <div id="start-view" class="start-view">
+            <h2>Bắt đầu phiên hỗ trợ</h2>
+            <p class="muted">Nhập thông tin để kết nối trực tiếp với nhân viên chăm sóc khách hàng qua WebSocket.</p>
+            <form id="start-form" class="stack-form">
+                <div class="form-group">
+                    <label for="customer-name">Họ và tên của bạn</label>
+                    <input type="text" id="customer-name" placeholder="Ví dụ: Nguyễn Văn A" required maxlength="50">
+                </div>
+                <div class="form-group">
+                    <label for="support-topic">Chủ đề cần hỗ trợ</label>
+                    <select id="support-topic">
+                        <option value="Đơn hàng &amp; Thanh toán">Đơn hàng &amp; Thanh toán</option>
+                        <option value="Lỗi kỹ thuật">Lỗi kỹ thuật</option>
+                        <option value="Tư vấn sản phẩm">Tư vấn sản phẩm</option>
+                        <option value="Khiếu nại dịch vụ">Khiếu nại dịch vụ</option>
+                        <option value="Hỗ trợ khác">Hỗ trợ khác</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Kết nối hỗ trợ ngay</button>
+            </form>
+        </div>
+
+        <div id="chat-view" class="chat-view hidden">
+            <div class="chat-header">
+                <div>
+                    <h3 id="chat-topic-title">Hỗ trợ trực tuyến</h3>
+                    <span class="meta-text">Mã phiên: <code id="session-id-label">---</code></span>
+                </div>
+                <div class="chat-header-right">
+                    <span id="session-status-badge" class="badge badge-waiting">WAITING</span>
+                    <button id="close-chat-btn" class="btn btn-danger-outline btn-sm" type="button">Kết thúc</button>
+                </div>
+            </div>
+
+            <div id="message-list" class="message-list"></div>
+            <div id="typing-indicator" class="typing-indicator hidden">Nhân viên đang nhập...</div>
+
+            <form id="message-form" class="message-input-bar">
+                <input type="text" id="message-input" placeholder="Nhập tin nhắn của bạn..." autocomplete="off" disabled>
+                <button type="submit" id="send-btn" class="btn btn-primary" disabled>Gửi</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- WebSocket Inspector Section -->
+    <aside class="card inspector-card">
+        <div class="inspector-header">
+            <h3>WebSocket &amp; STOMP Inspector</h3>
+            <button id="clear-log-btn" class="btn btn-ghost btn-sm" type="button">Xóa log</button>
+        </div>
+        <div class="inspector-meta">
+            <div><span>Endpoint:</span> <code>/ws-support</code> (SockJS)</div>
+            <div><span>App Prefix:</span> <code>/app</code></div>
+            <div><span>Subscribed:</span> <code id="subscribed-topic">Chưa đăng ký</code></div>
+        </div>
+        <div id="frame-log" class="frame-log">
+            <div class="log-empty">Các frame STOMP (CONNECT, SUBSCRIBE, SEND, MESSAGE) sẽ hiển thị tại đây...</div>
+        </div>
+    </aside>
+</main>
+
+<script src="/js/customer.js"></script>
+</body>
+</html>
