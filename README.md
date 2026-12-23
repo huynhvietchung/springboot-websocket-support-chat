@@ -126,10 +126,13 @@ Sau khi khởi động thành công, ứng dụng chạy tại `http://localhost
 
 ## 6. Hướng dẫn Demo chức năng Chat Hỗ trợ Khách hàng
 
-1. Mở trình duyệt truy cập **`http://localhost:8080/`** (Trang **Khách hàng**).
+1. Mở trình duyệt truy cập **`http://localhost:8080/`** (**TechZone Store** — trang bán sản phẩm tích hợp Widget Chatbot nổi ở góc phải).
 2. Mở thêm một tab mới truy cập **`http://localhost:8080/agent.html`** (Trang **Nhân viên CSKH**).
-3. Ở tab **Khách hàng**: nhập họ tên, chọn chủ đề hỗ trợ và nhấn **"Kết nối hỗ trợ ngay"**.
-   - Quan sát khung **WebSocket & STOMP Inspector** bên phải hiển thị quá trình `HANDSHAKE` → `CONNECTED` → `SUBSCRIBE` → `SEND`.
+3. Ở tab **TechZone Store**:
+   - Có thể tìm kiếm, lọc sản phẩm, thêm vào giỏ hàng hoặc nhấn **"Hỏi tư vấn"** ngay trên thẻ sản phẩm để mở Widget Chatbot với tên sản phẩm được điền sẵn.
+   - Nhập tên khách hàng và nhấn **"Bắt đầu trò chuyện"**.
+   - Bấm nút **STOMP Inspector** trên thanh điều hướng nếu muốn quan sát trực tiếp các frame `HANDSHAKE` → `CONNECTED` → `SUBSCRIBE` → `SEND` → `MESSAGE`.
+   - Thử các câu hỏi nhanh (*"Bảo hành thế nào?"*, *"Phí giao hàng?"*) để xem **TechZone Bot** phản hồi tự động qua WebSocket khi phiên đang ở trạng thái `WAITING`.
 4. Ở tab **Nhân viên CSKH**: phiên mới sẽ tự động xuất hiện trong **Hàng đợi hỗ trợ** với trạng thái `WAITING`.
    - Nhấn vào phiên đó và bấm **"Tiếp nhận"** (trạng thái chuyển sang `ACTIVE`).
 5. Nhắn tin qua lại giữa hai tab để kiểm chứng:
