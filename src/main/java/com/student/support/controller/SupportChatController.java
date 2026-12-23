@@ -5,7 +5,9 @@ import com.student.support.dto.StartSessionRequest;
 import com.student.support.model.ChatMessage;
 import com.student.support.model.MessageType;
 import com.student.support.model.SenderRole;
+import com.student.support.model.SessionStatus;
 import com.student.support.model.SupportSession;
+import com.student.support.service.SupportBotService;
 import com.student.support.service.SupportChatService;
 import org.springframework.messaging.handler.annotation.DestinationVariable;
 import org.springframework.messaging.handler.annotation.MessageMapping;
@@ -21,10 +23,14 @@ import org.springframework.stereotype.Controller;
 public class SupportChatController {
 
     private final SupportChatService supportChatService;
+    private final SupportBotService supportBotService;
     private final SimpMessagingTemplate messagingTemplate;
 
-    public SupportChatController(SupportChatService supportChatService, SimpMessagingTemplate messagingTemplate) {
+    public SupportChatController(SupportChatService supportChatService,
+                                 SupportBotService supportBotService,
+                                 SimpMessagingTemplate messagingTemplate) {
         this.supportChatService = supportChatService;
+        this.supportBotService = supportBotService;
         this.messagingTemplate = messagingTemplate;
     }
 
@@ -58,9 +64,16 @@ public class SupportChatController {
         ChatMessage saved = supportChatService.addMessage(sessionId, message);
         messagingTemplate.convertAndSend("/topic/session." + sessionId, saved);
 
-        supportChatService.getSession(sessionId).ifPresent(session ->
-                messagingTemplate.convertAndSend("/topic/support.queue", supportChatService.toSummary(session))
-        );
+        supportChatService.getSession(sessionId).ifPresent(session -> {
+            // Auto-reply via SupportBot while waiting for a human agent to claim the session
+            if (session.getStatus() == SessionStatus.WAITING && saved.getSenderRole() == SenderRole.CUSTOMER) {
+                supportBotService.generateReply(sessionId, saved.getContent()).ifPresent(botReply -> {
+                    supportChatService.addMessage(sessionId, botReply);
+                    messagingTemplate.convertAndSend("/topic/session." + sessionId, botReply);
+                });
+            }
+            messagingTemplate.convertAndSend("/topic/support.queue", supportChatService.toSummary(session));
+        });
     }
 
     @MessageMapping("/chat.typing/{sessionId}")
