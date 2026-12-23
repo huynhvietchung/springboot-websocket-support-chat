@@ -37,7 +37,7 @@ public class SupportBotService {
 
         return Optional.of(new ChatMessage(
                 sessionId,
-                "TechZone Bot 🤖",
+                "TechZone Bot",
                 SenderRole.AGENT,
                 reply,
                 MessageType.CHAT

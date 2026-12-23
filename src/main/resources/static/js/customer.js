@@ -107,7 +107,7 @@
                 <div>
                     <div class="product-thumb">
                         <span class="product-badge">${p.badge}</span>
-                        <span>${p.icon}</span>
+                        <span class="product-sku">${p.icon}</span>
                     </div>
                     <div class="product-cat">${p.category}</div>
                     <h4 class="product-title">${p.name}</h4>
@@ -117,7 +117,7 @@
                     <div class="product-price">${formatVnd(p.price)}</div>
                     <div class="product-actions">
                         <button type="button" class="btn btn-primary btn-sm add-cart-btn">Thêm vào giỏ</button>
-                        <button type="button" class="btn btn-outline btn-sm ask-product-btn">💬 Tư vấn</button>
+                        <button type="button" class="btn btn-outline btn-sm ask-product-btn">Hỏi tư vấn</button>
                     </div>
                 </div>
             `;
