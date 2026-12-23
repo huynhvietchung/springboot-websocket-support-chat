@@ -99,4 +99,5 @@ Trong đồ án này, cơ chế trên được áp dụng như sau:
 - **Endpoint `/ws-support` (SockJS) & `/ws-support-raw` (Native WebSocket):** Điểm tiếp nhận bắt tay nâng cấp kết nối.
 - **Hàng đợi Nhân viên (`/topic/support.queue`):** Khi khách hàng tạo phiên hỗ trợ qua `/app/chat.start`, hệ thống đẩy thông báo tới tất cả nhân viên CSKH đang mở Dashboard theo thời gian thực.
 - **Phòng chat riêng cho từng phiên (`/topic/session.{sessionId}`):** Khách hàng và nhân viên phụ trách cùng subscribe vào topic này để trao đổi tin nhắn (`CHAT`), trạng thái đang nhập (`TYPING`), thông báo nhận phiên (`ASSIGN`) và đóng phiên (`CLOSE`).
+- **Chatbot tự động & Chuyển tiếp Nhân viên (`SupportBotService`):** Khi phiên đang ở trạng thái `WAITING`, tin nhắn từ khách hàng được `TechZone Bot` phản hồi tự động ngay trên kênh WebSocket; khi nhân viên bấm "Tiếp nhận" (`ACTIVE`), hệ thống chuyển hoàn toàn sang trò chuyện trực tiếp với nhân viên CSKH.
 - **Event Listener (`SessionConnectedEvent` / `SessionDisconnectEvent`):** Tự động phát hiện khi một bên rớt mạng đột ngột để thông báo cho bên còn lại.
